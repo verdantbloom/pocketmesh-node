@@ -10,6 +10,8 @@ every build and linked from the app's About window. The texts are the packages' 
 | preact | 11.3.0 | MIT | interface |
 | @preact/signals | 2.12.0 | MIT | app state |
 | @preact/signals-core | 1.15.0 | MIT | app state |
+| feedback-intake | client, copied into `public/feedback/` | MIT | feedback form |
+| html2canvas | 1.4.1, copied into `public/feedback/vendor/` | MIT | picture for a feedback report |
 
 Build and test tools listed under `devDependencies` in `package.json` are not shipped.
 

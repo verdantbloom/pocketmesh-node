@@ -13,6 +13,7 @@ import {
   PerspectiveCamera,
   Points,
   PointsMaterial,
+  REVISION,
   Scene,
   Vector3,
   WebGLRenderer,
@@ -75,6 +76,7 @@ function colours(flags: Float32Array, times: number, off: Color, on: Color): Flo
 export class Viewport {
   readonly element = document.createElement('div');
   readonly camera = new OrbitCamera();
+  readonly drawnWith = `Three.js ${REVISION}, WebGL2`;
   /** Number of pictures drawn so far. It stands still while nothing changes. */
   frames = 0;
 
@@ -299,7 +301,8 @@ export class Viewport {
     return camera;
   }
 
-  private render(): void {
+  /** Draws at once. Everything else asks for a picture with `invalidate`. */
+  render(): void {
     const camera = this.placeCamera();
     this.triad.update(this.camera.axes());
     this.renderer.render(this.scene, camera);

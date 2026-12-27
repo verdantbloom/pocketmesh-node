@@ -55,6 +55,19 @@ Browser tests run against the build, in the installed Google Chrome and in Playw
 - `src/app`, `src/ui`: state, undo, files, and the Preact interface.
 - `cli/conformance.ts`: the fixture runner.
 
+## Feedback
+
+The Feedback button opens a form. Sending it posts to `/api/feedback` on the site the app came from, where
+feedback-intake turns it into a **public** GitHub issue in this repo. It contains the words, the chosen chip,
+a picture of the window unless that is unticked, the app version, renderer, number of objects and triangles,
+the error messages on the screen, the window size, page path, time and browser type. File and document names
+are kept out, as is everything the messages quote, and the document itself is not sent. The picture shows what
+is on the screen, object names included. Nothing is sent before Send is pressed. If the service is there but
+does not answer, the report waits in localStorage and goes later. On a host without the service the form says
+that it could not send, and everything else works.
+
+The form is in `public/feedback/`, an unchanged copy of the feedback-intake client.
+
 ## Documents
 
 - [SPEC.md](SPEC.md): what gets built, milestone by milestone

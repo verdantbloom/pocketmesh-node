@@ -25,7 +25,7 @@ export async function openFile(file: File): Promise<void> {
       notice.value = { title: 'Some modifiers are kept in the file, but not shown', lines, kind: 'note' };
   } catch (e) {
     const lines = e instanceof MeshError ? e.problems : [(e as Error).message];
-    notice.value = { title: `"${file.name}" was not opened`, lines, kind: 'error' };
+    notice.value = { file: file.name, title: 'was not opened', lines, kind: 'error' };
   }
 }
 

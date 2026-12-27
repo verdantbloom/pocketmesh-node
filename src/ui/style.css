@@ -10,6 +10,8 @@
   --error: light-dark(#a51d1d, #ff9d94);
   --view-top: light-dark(#e9eef4, #4a545f);
   --view-bottom: light-dark(#c9d2dc, #333b45);
+  /* The feedback form is always light. */
+  --fbi-main: #1f5fa8;
   font:
     14px / 1.4 system-ui,
     sans-serif;

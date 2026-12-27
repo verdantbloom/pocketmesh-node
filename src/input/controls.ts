@@ -1,3 +1,4 @@
+import { feedbackIsOpen } from '../app/feedback.ts';
 import { cage, cagePoints, cageSegments, items } from '../app/scene.ts';
 import { clickElement, clickObject } from '../app/store.ts';
 import { hitFace, pickEdge, pickVertex } from '../core/select/pick.ts';
@@ -36,6 +37,7 @@ function click(view: View, { x, y }: Point, extend: boolean): void {
 /** Keys. While a tool runs, it gets every key first. */
 export function attachKeys(context: Context): void {
   const onKey = (e: KeyboardEvent) => {
+    if (feedbackIsOpen()) return;
     const chord = chordOf(e);
     const command = KEYMAP.get(chord);
     const tool = activeTool();

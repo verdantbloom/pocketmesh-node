@@ -5,6 +5,7 @@ export const S = {
   perspective: 'Perspective',
   help: 'Help',
   about: 'About',
+  feedback: 'Feedback',
   close: 'Close',
   objectMode: 'Object Mode',
   editMode: 'Edit Mode',

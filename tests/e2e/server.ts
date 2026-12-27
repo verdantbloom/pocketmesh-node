@@ -1,5 +1,5 @@
 /**
- * Serves dist/ from a folder of its own under a strict content policy, the way a careful static host would.
+ * Serves dist/ from a folder of its own under the content policy of the live site.
  * The browser tests use it, so a build that needs the root folder or a looser policy fails them.
  */
 import { readFile } from 'node:fs/promises';
@@ -17,12 +17,16 @@ const TYPES: Record<string, string> = {
   '.txt': 'text/plain; charset=utf-8',
 };
 const POLICY = [
-  "default-src 'none'",
+  "default-src 'self'",
   "script-src 'self' 'wasm-unsafe-eval'",
   "worker-src 'self' blob:",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+  "frame-ancestors 'none'",
 ].join('; ');
 
 createServer(async (request, response) => {

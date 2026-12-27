@@ -1,5 +1,7 @@
 import { effect } from '@preact/signals';
 import { render } from 'preact';
+import { version } from '../package.json';
+import { setUpFeedback } from './app/feedback.ts';
 import { acceptDrops } from './app/files.ts';
 import { bounds, cage, items } from './app/scene.ts';
 import { doc, edit, opened, selection, selectMode, tool } from './app/store.ts';
@@ -36,6 +38,7 @@ if (view) {
 }
 attachKeys(context);
 acceptDrops(document.body);
+setUpFeedback(version, view?.drawnWith, view && (() => view.render()));
 render(<App context={context} />, document.getElementById('app')!);
 
 // Read-only state for the browser tests, which run against the real build. Only with ?test in the address.

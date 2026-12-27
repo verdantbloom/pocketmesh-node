@@ -1,6 +1,7 @@
 import { signal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
+import { openFeedback } from '../app/feedback.ts';
 import { changed, doc, edit, notice, selectedObjects, selection, selectMode, tool } from '../app/store.ts';
 import { COMMANDS, type CommandId, type Context, isEnabled, run } from '../input/commands.ts';
 import { S } from './strings.ts';
@@ -54,7 +55,7 @@ function Toolbar({ context }: { context: Context }) {
         <Button id="redo" context={context} />
       </div>
       <span class="name">
-        {doc.value.name || S.untitled}
+        <span data-html2canvas-ignore>{doc.value.name || S.untitled}</span>
         {changed.value && <span class="changed" title={S.notSaved} aria-label={S.notSaved} role="img" />}
       </span>
       <div class="group">
@@ -72,6 +73,9 @@ function Toolbar({ context }: { context: Context }) {
         </button>
         <button type="button" onMouseDown={keepFocus} onClick={open('help')}>
           {S.help}
+        </button>
+        <button type="button" onMouseDown={keepFocus} onClick={openFeedback}>
+          {S.feedback}
         </button>
         <button type="button" onMouseDown={keepFocus} onClick={open('about')}>
           {S.about}
@@ -133,7 +137,10 @@ function Notice() {
       >
         ×
       </button>
-      <strong>{n.title}</strong>
+      <strong>
+        {n.file && <span data-html2canvas-ignore>"{n.file}" </span>}
+        {n.title}
+      </strong>
       <ul>
         {n.lines.map((line) => (
           <li key={line}>{line}</li>

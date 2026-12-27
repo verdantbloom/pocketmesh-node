@@ -58,5 +58,14 @@ test('every shipped package has its licence in the app and an entry in the notic
     expect(read(`public/licenses/${file}`)).toBe(read(`${path}/LICENSE`));
   }
   expect(files.length).toBeGreaterThan(0);
+  // Not from npm: the feedback form, copied into public/feedback.
+  for (const name of ['feedback-intake', 'html2canvas']) {
+    files.push(`${name}.txt`);
+    expect(notice).toMatch(new RegExp(`^\\| ${name} \\| .+ \\| MIT \\|`, 'm'));
+    expect(page).toContain(`href="${name}.txt"`);
+  }
+  expect(read('public/licenses/html2canvas.txt')).toBe(
+    read('public/feedback/vendor/html2canvas.LICENSE.txt'),
+  );
   expect(readdirSync(join(root, 'public/licenses')).sort()).toEqual([...files, 'index.html'].sort());
 });

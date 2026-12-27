@@ -44,9 +44,9 @@ export const revision = signal(0);
 
 /** The running modal tool: what the status bar says about it. */
 export const tool = signal<{ label: string; hint: string; value: string } | undefined>(undefined);
-export const notice = signal<{ title: string; lines: string[]; kind: 'error' | 'note' } | undefined>(
-  undefined,
-);
+export const notice = signal<
+  { file?: string; title: string; lines: string[]; kind: 'error' | 'note' } | undefined
+>(undefined);
 
 let history = new History<State>();
 const historyRevision = signal(0);
