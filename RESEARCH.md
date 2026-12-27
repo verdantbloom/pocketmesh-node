@@ -92,7 +92,7 @@ browsers today. Details of the decision are in SPEC.md section 4.
   not exhaustive: geometry-processing-js, BMesh ports and OpenMesh WASM builds were not looked up.
 - OpenSubdiv: C++ only; licence text reads like Apache-2.0 with modifications [SUB]; no WASM build
   found, but that was not searched thoroughly [UNVERIFIED].
-- Catmull-Clark rules as written in SHARED.md section 4 are from memory. [UNVERIFIED]
+- Catmull-Clark rules as written in SHARED.md section 4 were from memory. Checked since: section 10.
 - manifold-3d, from the type declarations on the repository's master branch
   (https://raw.githubusercontent.com/elalish/manifold/master/bindings/wasm/manifold-encapsulated-types.d.ts):
   [LEAD]
@@ -189,8 +189,7 @@ Blender 5.3 manual, https://docs.blender.org/manual/en/latest/
   `native-filesystem-api` shows about 29.6% global. [SUB]
 - Keyboard Lock API: limited availability, needs a secure context. [SUB]
 - Which browser shortcuts a page can cancel with `preventDefault` (Ctrl-R, Ctrl-S, Ctrl-O, F3,
-  Tab) and which it cannot (Ctrl-W, Ctrl-T, Ctrl-N): [UNVERIFIED]. M0 tests this directly in
-  Chrome and Firefox.
+  Tab) and which it cannot (Ctrl-W, Ctrl-T, Ctrl-N): tested in M0, see section 10.
 - Overlay techniques (polygon offset, fat lines through Line2, barycentric wireframe), GPU ID
   picking, touch conventions of other apps, framework bundle sizes: [UNVERIFIED].
 
@@ -210,15 +209,51 @@ Ordered by how much damage a wrong answer would do.
 
 1. manifold-3d **4.0.0** exposes `faceID`, `runOriginalID`, `Mesh64` as master's typings show.
    Mitigation: first task of M2 is a ten-line check against the installed package.
-2. Catmull-Clark rules in SHARED.md are correct and are what other tools produce.
+2. Settled in M0 (section 10): the Catmull-Clark rules are correct.
 3. A typed-array BMesh in TypeScript is fast enough for 100k faces. No benchmark exists. M1 has a
    measurement gate.
 4. JSON number arrays are acceptable up to about 100k faces.
-5. Ctrl-R and other Blender chords can be intercepted in Chrome and Firefox.
+5. Settled in M0 (section 10): Ctrl-R and other Blender chords can be intercepted in Chrome and Firefox.
 6. TypeScript 7.1.2 type-checks three 0.188.0 with @types/three 0.188.0, and Vite 8.4.6 with
-   Vitest 5.1.2 work together on Node 26 (the declared ranges allow it; nobody ran it).
-7. WebGL2 polygon offset plus Line2 gives acceptable edit-mode overlays in three 0.188.
+   Vitest 5.1.2 work together on Node 26. Settled in M0 (section 10): they do.
+7. Settled in M0 (section 10): WebGL2 polygon offset plus Line2 overlays look right in three 0.188.
 8. No maintained open-source web mesh modeler exists that would be better to fork.
 9. GPL code cannot ship through the Apple App Store.
 10. Blender defaults not found in the fetched pages (section 4).
 11. Half-edge libraries cannot represent non-manifold meshes.
+
+## 10. Settled in M0 (2026-12-27)
+
+**Toolchain.** TypeScript 7.1.2, Vite 8.4.6, Vitest 5.1.2, Playwright 1.66.1, three 0.188.0 and
+@types/three 0.188.0 work together on Node 26.12.1. No version had to be changed.
+
+**Keys.** Real key presses, sent to a normal window of Chrome 158 and of Firefox 156 on Linux. The page
+called `preventDefault` for every key.
+
+| Keys | Chrome | Firefox |
+|---|---|---|
+| Tab, 1, G, X, Shift-A, Shift-D, Alt-A | page only | page only |
+| Ctrl-Z, Shift-Ctrl-Z, Ctrl-S, Ctrl-O, Ctrl-R, Ctrl-B, Ctrl-I, Ctrl-L | page only | page only |
+| Ctrl-N, Ctrl-T, Ctrl-W | browser; the page never sees them | browser; the page never sees them |
+
+F3 and F9 were not settled: the tool that sent the keys added Alt to them. Other systems, and window
+managers that keep keys such as Alt-click for themselves, were not tested.
+
+**Overlays.** Faces with a polygon offset (factor 4, units 4), edges as LineSegments2 and vertices as points
+look right in software WebGL: no broken lines and no dots sunk into faces at the default view. The factor has
+to be this large because a dot is 7 pixels wide and lies on sloping faces. Judged by eye on screenshots; a real
+GPU was not checked.
+
+**Catmull-Clark.** The rules in MESH-FORMAT.md are right.
+
+- Face points, edge points and interior vertices are rules (A), (B) and (C) of the original paper: E. Catmull
+  and J. Clark, "Recursively generated B-spline surfaces on arbitrary topological meshes", 1978
+  (http://www.cs.berkeley.edu/~sequin/CS284/PAPERS/CatmullClark_SDSurf.pdf). Its vertex rule is
+  Q/n + 2R/n + S(n-3)/n, the same as (F + 2R + (n-3)P) / n.
+- The paper has no rule for boundaries. The midpoint and A/8 + 3P/4 + B/8 are the masks OpenSubdiv uses for
+  creases, and it treats boundary edges as infinitely sharp creases (`opensubdiv/sdc/catmarkScheme.h`,
+  `assignCreaseMaskForVertex`: 0.75 and 0.125; `opensubdiv/far/topologyRefinerFactory.cpp`).
+- A corner with a single face also moves by that rule. This is OpenSubdiv's `VTX_BOUNDARY_EDGE_ONLY`. With
+  `VTX_BOUNDARY_EDGE_AND_CORNER` such corners stay, so tools set that way give sharper corners on open meshes.
+- One case differs from OpenSubdiv: where a non-manifold edge runs on through a vertex, OpenSubdiv may smooth
+  the vertex along that edge, while MESH-FORMAT.md keeps it in place.
