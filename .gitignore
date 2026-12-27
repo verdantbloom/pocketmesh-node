@@ -9,3 +9,5 @@ local.properties
 __pycache__/
 *.apk
 .DS_Store
+test-results/
+playwright-report/

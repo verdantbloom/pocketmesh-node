@@ -1,0 +1,37 @@
+{
+  "name": "pocketmesh-node",
+  "version": "0.1.0",
+  "private": true,
+  "description": "3D mesh modeler in the browser (pocketcad, TypeScript track)",
+  "license": "0BSD",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p tsconfig.core.json && tsc -p tsconfig.json",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "conformance": "node cli/conformance.ts",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@preact/signals": "2.12.0",
+    "preact": "11.3.0",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/three": "0.188.0",
+    "fast-check": "5.0.1",
+    "gltf-validator": "2.0.0-dev.3.10",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}
