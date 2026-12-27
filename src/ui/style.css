@@ -1,0 +1,231 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f4f6f8, #1b1f24);
+  --panel: light-dark(#ffffff, #242a31);
+  --line: light-dark(#d3d9e0, #3a424c);
+  --text: light-dark(#1c2229, #e6eaee);
+  --soft: light-dark(#56616d, #a3aeba);
+  --accent: light-dark(#1f5fa8, #8fc0f5);
+  --accent-bg: light-dark(#dfeafa, #2c4159);
+  --error: light-dark(#a51d1d, #ff9d94);
+  --view-top: light-dark(#e9eef4, #4a545f);
+  --view-bottom: light-dark(#c9d2dc, #333b45);
+  font:
+    14px / 1.4 system-ui,
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  display: grid;
+  height: 100dvh;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+/* While a tool runs, a click anywhere ends it and must not press a button as well. */
+.app[data-tool="true"] .toolbar {
+  pointer-events: none;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 8px;
+  overflow-x: auto;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.toolbar > * {
+  flex-shrink: 0;
+}
+
+.group {
+  display: flex;
+  gap: 4px;
+}
+
+.name {
+  margin: 0 auto;
+  font-weight: 600;
+}
+
+.changed {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+main {
+  position: relative;
+  min-width: 0;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  min-height: 30px;
+  align-items: center;
+  padding: 4px 10px;
+  color: var(--soft);
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.status b,
+.numbers {
+  color: var(--text);
+}
+
+.numbers {
+  font-variant-numeric: tabular-nums;
+  white-space: pre;
+}
+
+.view,
+.viewport {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.viewport {
+  background: linear-gradient(var(--view-top), var(--view-bottom));
+  touch-action: none;
+  user-select: none;
+}
+
+.viewport:focus-visible {
+  outline-offset: -2px;
+}
+
+.viewport canvas {
+  display: block;
+}
+
+.triad {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  width: 84px;
+  height: 84px;
+  font:
+    bold 11px system-ui,
+    sans-serif;
+  pointer-events: none;
+}
+
+.no-view {
+  padding: 2rem;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button:disabled {
+  cursor: default;
+  color: var(--soft);
+  opacity: 0.6;
+}
+
+button[aria-pressed="true"] {
+  background: var(--accent-bg);
+  border-color: var(--accent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.message {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: max-content;
+  max-width: min(36rem, calc(100% - 20px));
+  max-height: 40vh;
+  transform: translateX(-50%);
+  overflow: auto;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+.message.error {
+  border-color: var(--error);
+}
+
+.message > button {
+  float: right;
+  margin-left: 10px;
+}
+
+.message ul {
+  margin: 6px 0 0;
+  padding-left: 18px;
+}
+
+dialog {
+  max-width: 38rem;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+dialog table {
+  margin-bottom: 14px;
+}
+
+dialog th {
+  text-align: left;
+  vertical-align: top;
+  font-weight: 600;
+  padding: 3px 18px 3px 0;
+}
+
+a {
+  color: var(--accent);
+}
+
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
